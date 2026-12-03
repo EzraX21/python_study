@@ -1,7 +1,7 @@
 [project]
 name = "python-study"
 version = "0.1.0"
-description = "Add your description here"
+description = "学习 Python 时的练习代码，按主题分类，无实际用途"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -9,3 +9,7 @@ dependencies = [
     "pandas>=3.0.3",
     "tqdm>=4.68.3",
 ]
+
+[tool.uv]
+# 这是练习仓库，不打包
+package = false
