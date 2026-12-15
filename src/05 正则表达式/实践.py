@@ -1,5 +1,13 @@
 import re
 
+
+def must_search(pattern: str, text: str, flags: int = 0) -> re.Match[str]:
+    match = re.search(pattern, text, flags)
+    if match is None:
+        raise ValueError(f"pattern {pattern!r} did not match {text!r}")
+    return match
+
+
 def main():
     print("=" * 50)
     print(" Python 正则表达式 (re模块) 知识点全解析 ")
@@ -11,7 +19,7 @@ def main():
     print("\n【1. 基础字符匹配】")
     
     # . 匹配除换行符外的任意单个字符
-    print(". 匹配:", re.search(r'a.c', 'abc a2c a\nc').group())  # 输出: abc
+    print(". 匹配:", must_search(r'a.c', 'abc a2c a\nc').group())  # 输出: abc
     
     # [] 字符集合
     print("[] 匹配:", re.findall(r'[aeiou]', 'hello world'))  # 输出: ['e', 'o', 'o']
@@ -34,8 +42,8 @@ def main():
     print("\n【2. 边界匹配】")
     
     # ^ 和 $ 匹配开头和结尾
-    print("^ 开头:", re.search(r'^Hello', 'Hello World').group())  # 输出: Hello
-    print("$ 结尾:", re.search(r'World$', 'Hello World').group())  # 输出: World
+    print("^ 开头:", must_search(r'^Hello', 'Hello World').group())  # 输出: Hello
+    print("$ 结尾:", must_search(r'World$', 'Hello World').group())  # 输出: World
     
     # \b 单词边界
     print("\\b 单词边界:", re.findall(r'\bcat\b', 'the cat scattered the catnip'))  # 输出: ['cat', 'cat']
@@ -59,8 +67,8 @@ def main():
     
     # 贪婪 vs 非贪婪
     text_html = '<b>hello</b>'
-    print("贪婪模式:", re.search(r'<.*>', text_html).group())  # 输出: <b>hello</b>
-    print("非贪婪模式:", re.search(r'<.*?>', text_html).group())  # 输出: <b>
+    print("贪婪模式:", must_search(r'<.*>', text_html).group())  # 输出: <b>hello</b>
+    print("非贪婪模式:", must_search(r'<.*?>', text_html).group())  # 输出: <b>
 
 
     # ==========================================
@@ -69,12 +77,12 @@ def main():
     print("\n【4. 分组与选择】")
     
     # () 捕获分组
-    m = re.search(r'(abc)+', 'abcabcabc')
+    m = must_search(r'(abc)+', 'abcabcabc')
     print("捕获分组(整体):", m.group(0))  # 输出: abcabcabc
     print("捕获分组(组1):", m.group(1))  # 输出: abc (注意：重复匹配时，捕获的是最后一次匹配的内容)
     
     # (?:) 非捕获分组
-    m = re.search(r'(?:abc)+', 'abcabc')
+    m = must_search(r'(?:abc)+', 'abcabc')
     print("非捕获分组:", m.group(0))  # 输出: abcabc
     
     # | 逻辑或
@@ -91,16 +99,16 @@ def main():
     # 注意：Python 的 re 模块要求后顾断言 (?<=...) 和 (?<!...) 中的模式必须是【固定宽度】的
     
     # (?=) 正向先行断言
-    print("正向先行:", re.search(r'Windows(?=10)', 'Windows10 Windows11').group())  # 输出: Windows
+    print("正向先行:", must_search(r'Windows(?=10)', 'Windows10 Windows11').group())  # 输出: Windows
     
     # (?!) 负向先行断言
-    print("负向先行:", re.search(r'Windows(?!10)', 'Windows10 Windows11').group())  # 输出: Windows (匹配 Windows11 中的)
+    print("负向先行:", must_search(r'Windows(?!10)', 'Windows10 Windows11').group())  # 输出: Windows (匹配 Windows11 中的)
     
     # (?<=) 正向后行断言
-    print("正向后行:", re.search(r'(?<=@)gmail', '@gmail.com').group())  # 输出: gmail
+    print("正向后行:", must_search(r'(?<=@)gmail', '@gmail.com').group())  # 输出: gmail
     
     # (?<!) 负向后行断言
-    print("负向后行:", re.search(r'(?<!@)gmail', 'gmail.com').group())  # 输出: gmail
+    print("负向后行:", must_search(r'(?<!@)gmail', 'gmail.com').group())  # 输出: gmail
 
 
     # ==========================================
@@ -109,9 +117,9 @@ def main():
     print("\n【6. 转义字符】")
     
     # 匹配特殊符号
-    print("转义点号:", re.search(r'\.', 'a.b').group())  # 输出: .
+    print("转义点号:", must_search(r'\.', 'a.b').group())  # 输出: .
     # 匹配反斜杠 (在 raw string 中需要写两个反斜杠)
-    print("转义反斜杠:", re.search(r'\\', 'a\\b').group())  # 输出: \
+    print("转义反斜杠:", must_search(r'\\', 'a\\b').group())  # 输出: \
 
 
     # ==========================================
@@ -127,7 +135,7 @@ def main():
     print("多行模式^:", re.findall(r'^World', text_multi, re.M))  # 输出: ['World']
     
     # re.DOTALL (re.S) 单行模式 (让 . 匹配换行符)
-    print("单行模式.:", re.search(r'a.b', 'a\nb', re.S).group())  # 输出: a\nb
+    print("单行模式.:", must_search(r'a.b', 'a\nb', re.S).group())  # 输出: a\nb
 
 
     # ==========================================
